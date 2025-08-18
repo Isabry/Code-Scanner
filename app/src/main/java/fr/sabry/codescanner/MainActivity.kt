@@ -27,19 +27,19 @@ class MainActivity : AppCompatActivity() {
             Timber.plant(Timber.DebugTree())
         }
 
-        scanner = CodeScanManager(this, object : CodeScannerListener {
-            override fun onResponse(type: String, format: String, value: String) {
-                Timber.d("===> onResponse: $value / type: $type / format: $format")
-                showBarcodeInfo(type, format, value)
+        scanner = CodeScanManager(activityResultRegistry, this, object : CodeScannerListener {
+            override fun onResponse(type: String, format: String, code: String) {
+                Timber.d("===> onResponse: $code / type: $type / format: $format")
+                showBarcodeInfo(type, format, code)
                 dialog = true
             }
 
             override fun onCancel(message: String) {
-                Timber.w("===> onResponse: $message")
+                Timber.w("===> onCancel: $message")
             }
 
             override fun onError(error: String) {
-                Timber.e("===> onResponse: $error")
+                Timber.e("===> onError: $error")
             }
         })
 

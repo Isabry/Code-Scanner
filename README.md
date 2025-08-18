@@ -5,16 +5,16 @@ Ubique based on AndroidX Camera2 with support for ZXing or MLKit decoding.
 
 ## Set up
 Add the following dependency to your build.gradle file:
-
+```
 dependencies {
-implementation 'fr.sabry.codescan:1.0.0'
+    implementation 'fr.sabry.codescan:1.0.1'
 }
-
+```
 ## Basic Usage
 Create Scanner
 
 ```
-    val scanner = CodeScanManager(this, object : CodeScannerListener {
+    val scanner = CodeScanManager(activityResultRegistry, this, object : CodeScannerListener {
         override fun onResponse(type: String, format: String, value: String) {
             ...
         }
